@@ -13,6 +13,7 @@
 import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
+import { uploadBufferToR2, sanitizeFilename } from './r2'
 
 const MAX_BYTES = 5 * 1024 * 1024 // 5MB
 
@@ -38,6 +39,12 @@ export async function saveImage(file: File): Promise<string> {
 
   const driver = process.env.STORAGE_DRIVER ?? 'local'
 
+  if (driver === 'r2' || driver === 's3') {
+    const cleanFilename = sanitizeFilename(file.name)
+    const key = `products/${randomUUID()}-${cleanFilename}`
+    return await uploadBufferToR2(buffer, key, file.type)
+  }
+
   if (driver === 'local') {
     const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'products')
     await fs.mkdir(uploadDir, { recursive: true })
@@ -45,9 +52,5 @@ export async function saveImage(file: File): Promise<string> {
     return `/uploads/products/${filename}`
   }
 
-  // مكان تنفيذ S3/R2 لاحقاً (يتطلّب @aws-sdk/client-s3 + متغيّرات البيئة).
-  // مثال:
-  //   await s3.send(new PutObjectCommand({ Bucket, Key: filename, Body: buffer, ContentType: file.type }))
-  //   return `${process.env.S3_PUBLIC_URL}/${filename}`
   throw new Error(`STORAGE_DRIVER غير مدعوم بعد: ${driver}`)
 }

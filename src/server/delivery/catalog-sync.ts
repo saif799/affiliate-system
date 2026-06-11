@@ -27,7 +27,10 @@ export async function syncDeliveryCatalog(
   opts: { accountId?: string; force?: boolean } = {},
 ): Promise<CatalogSyncResult> {
   const client = await getEcotrackClient(opts.accountId)
-  const [wilayas, fees] = await Promise.all([client.getWilayas(), client.getFees()])
+  const [wilayas, fees] = await Promise.all([
+    client.getWilayas(),
+    client.getFees(),
+  ])
 
   // خريطة التعرفة حسب wilaya_id (tarif=منزلي، tarif_stopdesk=مكتب؛ fallback للمنزلي)
   const feeByWilaya = new Map<number, { home: number; office: number }>()
@@ -80,7 +83,10 @@ export async function syncDeliveryCatalog(
     try {
       communes = await client.getCommunes(w.wilaya_id)
     } catch (err) {
-      console.error(`[catalog-sync] فشل جلب بلديات الولاية ${w.wilaya_id}:`, err)
+      console.error(
+        `[catalog-sync] فشل جلب بلديات الولاية ${w.wilaya_id}:`,
+        err,
+      )
       continue
     }
     for (const c of communes) {

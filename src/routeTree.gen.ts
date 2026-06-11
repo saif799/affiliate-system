@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as UploadDemoRouteImport } from './routes/upload-demo'
 import { Route as SetPasswordRouteImport } from './routes/set-password'
 import { Route as PendingApprovalRouteImport } from './routes/pending-approval'
 import { Route as MerchantRouteImport } from './routes/merchant'
@@ -46,6 +47,11 @@ import { Route as ApiCronSyncCatalogRouteImport } from './routes/api/cron/sync-c
 import { Route as ApiCronReleaseFundsRouteImport } from './routes/api/cron/release-funds'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 
+const UploadDemoRoute = UploadDemoRouteImport.update({
+  id: '/upload-demo',
+  path: '/upload-demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SetPasswordRoute = SetPasswordRouteImport.update({
   id: '/set-password',
   path: '/set-password',
@@ -236,6 +242,7 @@ export interface FileRoutesByFullPath {
   '/merchant': typeof MerchantRouteWithChildren
   '/pending-approval': typeof PendingApprovalRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload-demo': typeof UploadDemoRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -272,6 +279,7 @@ export interface FileRoutesByTo {
   '/merchant': typeof MerchantRouteWithChildren
   '/pending-approval': typeof PendingApprovalRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload-demo': typeof UploadDemoRoute
   '/login': typeof AuthLoginRoute
   '/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -311,6 +319,7 @@ export interface FileRoutesById {
   '/merchant': typeof MerchantRouteWithChildren
   '/pending-approval': typeof PendingApprovalRoute
   '/set-password': typeof SetPasswordRoute
+  '/upload-demo': typeof UploadDemoRoute
   '/_auth/login': typeof AuthLoginRoute
   '/_auth/register': typeof AuthRegisterRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/merchant'
     | '/pending-approval'
     | '/set-password'
+    | '/upload-demo'
     | '/login'
     | '/register'
     | '/api/auth/$'
@@ -385,6 +395,7 @@ export interface FileRouteTypes {
     | '/merchant'
     | '/pending-approval'
     | '/set-password'
+    | '/upload-demo'
     | '/login'
     | '/register'
     | '/api/auth/$'
@@ -423,6 +434,7 @@ export interface FileRouteTypes {
     | '/merchant'
     | '/pending-approval'
     | '/set-password'
+    | '/upload-demo'
     | '/_auth/login'
     | '/_auth/register'
     | '/api/auth/$'
@@ -462,6 +474,7 @@ export interface RootRouteChildren {
   MerchantRoute: typeof MerchantRouteWithChildren
   PendingApprovalRoute: typeof PendingApprovalRoute
   SetPasswordRoute: typeof SetPasswordRoute
+  UploadDemoRoute: typeof UploadDemoRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiCronReleaseFundsRoute: typeof ApiCronReleaseFundsRoute
   ApiCronSyncCatalogRoute: typeof ApiCronSyncCatalogRoute
@@ -471,6 +484,13 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/upload-demo': {
+      id: '/upload-demo'
+      path: '/upload-demo'
+      fullPath: '/upload-demo'
+      preLoaderRoute: typeof UploadDemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/set-password': {
       id: '/set-password'
       path: '/set-password'
@@ -819,6 +839,7 @@ const rootRouteChildren: RootRouteChildren = {
   MerchantRoute: MerchantRouteWithChildren,
   PendingApprovalRoute: PendingApprovalRoute,
   SetPasswordRoute: SetPasswordRoute,
+  UploadDemoRoute: UploadDemoRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiCronReleaseFundsRoute: ApiCronReleaseFundsRoute,
   ApiCronSyncCatalogRoute: ApiCronSyncCatalogRoute,
